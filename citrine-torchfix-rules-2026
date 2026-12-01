@@ -1,0 +1,14 @@
+ANTI-PATTERN 1 
+  
+loader = DataLoader(
+    dataset, batch_size=64,
+    num_workers=0,
+    pin_memory=False,
+)
+BETTER BASELINE
+loader = DataLoader(
+    dataset, batch_size=64,
+    num_workers=4,  # tune this
+    pin_memory=True,
+)
+x = batch.to("cuda", non_blocking=True)
